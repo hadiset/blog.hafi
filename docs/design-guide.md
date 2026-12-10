@@ -84,6 +84,8 @@ Kalau menambah atau mengubah warna, hitung ulang kontrasnya dulu.
 6. **Angka highlights: efek "decrypt"** — digit diacak lalu terkunci kiri→kanan (±1 s), hanya saat masuk viewport. Module script (deferred), angka asli untuk screen reader di `sr-only`, versi animasi `aria-hidden`. Hanya digit yang berubah dan font mono → tidak ada layout shift.
 7. **Transisi antar halaman** — View Transitions bawaan browser (`@view-transition { navigation: auto; }` di `global.css`), **bukan** `<ClientRouter />` Astro (router JS ±13 KB + semua script halaman harus diadaptasi). Navbar diam (`view-transition-name: site-nav`), pill aktif meluncur (`nav-active`, hanya satu per halaman), konten fade singkat. Dipadukan Speculation Rules (prefetch saat hover) di `BaseLayout`. Mati saat reduced motion; Firefox berpindah halaman biasa.
 8. **Background hero** — dot grid 24px (`surface1`) + satu glow mauve (14% dark / 8% light) di belakang window terminal, class `.hero-bg` di `global.css`. Murni CSS, statis, `absolute` (bukan `fixed`). Memudar habis di batas bawah hero sehingga **tidak ada teks konten di atasnya** (menjaga kontras AA). Jenis background lain yang sudah dipertimbangkan dan ditolak: noise/grain (bertumpuk dengan scanline), wave/fluid (tidak cocok tema, berat), gradient mesh (generik).
+9. **Globe wireframe di Contact** — `components/home/ContactGlobe.astro` + `globe.ts`: globe garis (canvas 2D) bergaya CRT, garis depan mauve dengan glow, garis belakang `surface1`; titik peach berdenyut di Semarang dan busur peach ke kota lain ("open to remote"). Bergoyang di sekitar Semarang, bukan berputar penuh. `globe.ts` adalah chunk terpisah yang di-`import()` hanya saat section mendekati viewport (tidak menambah budget HTML), ±30 fps, berhenti di luar layar/tab tersembunyi, reduced motion → 1 frame statis, redraw saat tema berganti. Dekoratif (`aria-hidden`).
+   Sudah dicoba dan ditolak Hadi (2026-12-10): ilustrasi 3D isometrik low-poly (laptop + kartu UI melayang) sebagai pengganti foto hero — terlalu generik/gaya SaaS, tidak cocok dengan identitas terminal. ASCII 3D neofetch juga kalah dari globe.
 
 ### Bentuk & spacing
 - Radius kecil: `rounded-md` (window/kartu), `rounded` (badge/tombol) di konten. Tidak pakai shadow tebal.
@@ -105,7 +107,7 @@ Kalau menambah atau mengubah warna, hitung ulang kontrasnya dulu.
 3. **Skills** (`$ ls ./skills`): kelompok Web, Server & DevOps, Database, CMS & Tools, Networking.
 4. **Showcase** (`$ ls ./showcase`): data dari `src/data/showcase.ts`.
 5. **Latest writing** (`$ git log -3 ./blog`): 3 artikel terbaru (non-draft).
-6. **Contact** (`$ ./contact.sh`): ulang CTA.
+6. **Contact** (`$ ./contact.sh`): ulang CTA, globe wireframe di kolom kanan (mobile: di bawah CTA).
 
 Section Experience timeline & Education sengaja tidak ditampilkan di homepage (ada di CV).
 

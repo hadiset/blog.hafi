@@ -1,0 +1,25 @@
+---
+// Decorative wireframe globe for the Contact section (Semarang + "open to remote" arcs).
+// The drawing code (./globe.ts) is a separate chunk, fetched only when this figure comes near
+// the viewport, so the homepage HTML stays inside its ~14 KB budget.
+---
+
+<figure class="m-0 flex shrink-0 flex-col items-center gap-2 self-center" aria-hidden="true">
+  <canvas data-globe class="size-56 md:size-64"></canvas>
+  <figcaption class="font-mono text-xs text-ctp-overlay">semarang · UTC+7</figcaption>
+</figure>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-globe]");
+  if (canvas && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        import("./globe").then((m) => m.mountGlobe(canvas));
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(canvas);
+  }
+</script>
