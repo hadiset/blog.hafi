@@ -49,7 +49,7 @@ export const skills = [
   {
     group: "cms-tools",
     label: "CMS & Tools",
-    items: ["WordPress", "Plugin customization", "Git", "VS Code"],
+    items: ["WordPress", "Plugin customization", "Git", "Neovim"],
   },
   {
     group: "network",
