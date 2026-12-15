@@ -14,7 +14,7 @@ export interface ShowcaseProject {
 export const projects: ShowcaseProject[] = [
   {
     slug: "visit-brosem",
-    title: "Bromo Semeru Hour by Hour",
+    title: "Visit Brosem — A Cinematic Journey Through Bromo Tengger Semeru",
     thumbnail: VisitBrosemThumbnail,
     tags: ["Motion Website", "Travel"],
   },
