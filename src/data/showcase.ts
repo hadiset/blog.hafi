@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import Porto1Thumbnail from "../assets/Prtfl1/Thumbnail.webp";
 import Porto2Thumbnail from "../assets/Prtfl2/Thumbnail.webp";
+import VisitBrosemThumbnail from "../assets/VisitBrosem/Thumbnail.jpg";
 
 export interface ShowcaseProject {
   slug: string;
@@ -22,5 +23,11 @@ export const projects: ShowcaseProject[] = [
     title: "Modern Product Launch",
     thumbnail: Porto1Thumbnail,
     tags: ["Landing Page", "Product Launch"],
+  },
+  {
+    slug: "visit-brosem",
+    title: "Bromo Semeru Hour by Hour",
+    thumbnail: VisitBrosemThumbnail,
+    tags: ["Motion Website", "Travel"],
   },
 ];
