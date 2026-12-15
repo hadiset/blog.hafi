@@ -34,7 +34,7 @@ export async function GET(context) {
     "",
     "## Showcase",
     "",
-    ...projects.map((p) => `- [${p.title}](${url(`/showcase/${p.slug}/`)}): ${p.tags.join(", ")}; Figma design sliced into a responsive landing page`),
+    ...projects.map((p) => `- [${p.title}](${url(`/showcase/${p.slug}/`)}): ${p.tags.join(", ")}; responsive front-end build`),
     "",
     "## Optional",
     "",

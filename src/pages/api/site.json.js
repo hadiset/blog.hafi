@@ -42,7 +42,7 @@ export async function GET(context) {
       title: p.title,
       url: url(`/showcase/${p.slug}/`),
       tags: p.tags,
-      description: "Figma design sliced into a responsive landing page.",
+      description: "Responsive front-end build.",
     })),
   };
 
