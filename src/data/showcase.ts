@@ -13,6 +13,12 @@ export interface ShowcaseProject {
 // Newest first.
 export const projects: ShowcaseProject[] = [
   {
+    slug: "visit-brosem",
+    title: "Bromo Semeru Hour by Hour",
+    thumbnail: VisitBrosemThumbnail,
+    tags: ["Motion Website", "Travel"],
+  },
+  {
     slug: "smg-wo",
     title: "Semarang Wedding Organizer",
     thumbnail: Porto2Thumbnail,
@@ -23,11 +29,5 @@ export const projects: ShowcaseProject[] = [
     title: "Modern Product Launch",
     thumbnail: Porto1Thumbnail,
     tags: ["Landing Page", "Product Launch"],
-  },
-  {
-    slug: "visit-brosem",
-    title: "Bromo Semeru Hour by Hour",
-    thumbnail: VisitBrosemThumbnail,
-    tags: ["Motion Website", "Travel"],
   },
 ];
