@@ -15,6 +15,7 @@
 
   --font-crimson-text: "Crimson Text", serif;
   --font-dm-sans: "DM Sans", sans-serif;
+  --default-font-family: var(--font-dm-sans); /* text without a font class */
   --font-playfair: "Playfair Display", serif;
   --font-roboto-mono: "Roboto Mono", monospace;
 
