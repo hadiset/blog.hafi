@@ -122,12 +122,16 @@ const section = "reveal mx-auto max-w-5xl px-4 py-12 md:px-6";
             Hiring for a web developer or server administrator role? Get the CV or send an email. Based in {profile.location}, open to remote.
           </p>
           <div class="mt-6 flex flex-wrap gap-3 font-mono text-sm">
-            <a href={profile.cv} download class="inline-flex items-center rounded bg-ctp-mauve px-4 py-2.5 font-semibold text-ctp-crust transition-opacity hover:opacity-90">
-              Download CV
-            </a>
-            <a href={`mailto:${profile.email}`} class="inline-flex items-center rounded border border-ctp-surface1 px-4 py-2.5 text-ctp-text transition-colors hover:border-ctp-mauve hover:text-ctp-mauve">
-              {profile.email}
-            </a>
+            <span class="contents" data-umami-event="download-cv">
+              <a href={profile.cv} download class="inline-flex items-center rounded bg-ctp-mauve px-4 py-2.5 font-semibold text-ctp-crust transition-opacity hover:opacity-90">
+                Download CV
+              </a>
+            </span>
+            <span class="contents" data-umami-event="email">
+              <a href={`mailto:${profile.email}`} class="inline-flex items-center rounded border border-ctp-surface1 px-4 py-2.5 text-ctp-text transition-colors hover:border-ctp-mauve hover:text-ctp-mauve">
+                {profile.email}
+              </a>
+            </span>
           </div>
         </div>
         <ContactGlobe />

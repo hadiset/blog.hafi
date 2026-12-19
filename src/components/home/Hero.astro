@@ -41,24 +41,29 @@ import { profile } from "../../data/profile";
           </ul>
 
           <div class="mt-7 flex flex-wrap gap-3 font-mono text-sm">
-            <a
-              href={profile.cv}
-              download
-              class="inline-flex items-center gap-2 rounded bg-ctp-mauve px-4 py-2.5 font-semibold text-ctp-crust transition-opacity hover:opacity-90"
-            >
-              <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
-              </svg>
-              Download CV
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              class="inline-flex items-center rounded border border-ctp-surface1 px-4 py-2.5 text-ctp-text transition-colors hover:border-ctp-mauve hover:text-ctp-mauve"
-            >
-              {profile.email}
-            </a>
+            <span class="contents" data-umami-event="download-cv">
+              <a
+                href={profile.cv}
+                download
+                class="inline-flex items-center gap-2 rounded bg-ctp-mauve px-4 py-2.5 font-semibold text-ctp-crust transition-opacity hover:opacity-90"
+              >
+                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                </svg>
+                Download CV
+              </a>
+            </span>
+            <span class="contents" data-umami-event="email">
+              <a
+                href={`mailto:${profile.email}`}
+                class="inline-flex items-center rounded border border-ctp-surface1 px-4 py-2.5 text-ctp-text transition-colors hover:border-ctp-mauve hover:text-ctp-mauve"
+              >
+                {profile.email}
+              </a>
+            </span>
             <a
               href={profile.linkedin}
+              data-umami-event="linkedin"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center rounded border border-ctp-surface0 px-4 py-2.5 text-ctp-subtext transition-colors hover:border-ctp-mauve hover:text-ctp-mauve"
