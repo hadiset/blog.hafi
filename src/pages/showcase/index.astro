@@ -19,7 +19,7 @@ import { projects } from "../../data/showcase";
     <div class="grid gap-6 md:grid-cols-2">
       {projects.map((project, index) => (
         <a href={`/showcase/${project.slug}`} class="group block">
-          <TerminalWindow title={`~/showcase/${project.slug}`} bodyClass="" class="transition-colors group-hover:border-ctp-mauve">
+          <TerminalWindow title={`~/showcase/${project.slug}`} bodyClass="" class="h-full transition-colors group-hover:border-ctp-mauve">
             <Image
               src={project.thumbnail}
               alt={project.title}
@@ -29,7 +29,7 @@ import { projects } from "../../data/showcase";
               loading={index < 2 ? "eager" : "lazy"}
             />
             <div class="border-t border-ctp-surface0 p-4">
-              <h2 class="font-mono font-semibold text-ctp-text group-hover:text-ctp-mauve">{project.title}</h2>
+              <h2 class="line-clamp-2 font-mono font-semibold text-ctp-text group-hover:text-ctp-mauve">{project.title}</h2>
               <p class="mt-1 font-mono text-xs text-ctp-pink">
                 {project.tags.map((t) => `#${t.toLowerCase().replaceAll(" ", "-")}`).join(" ")}
               </p>

@@ -105,7 +105,7 @@ Kalau menambah atau mengubah warna, hitung ulang kontrasnya dulu.
 1. **Hero** (window terminal): `whoami` (diketik) → nama, role, ringkasan 1–2 kalimat, badge Open to work + lokasi, CTA `Download CV` / email / LinkedIn / GitHub, foto.
 2. **Highlights** (`$ cat highlights.log`): angka pencapaian dari bagian Copy di atas.
 3. **Skills** (`$ ls ./skills`): kelompok Web, Server & DevOps, Database, CMS & Tools, Networking.
-4. **Showcase** (`$ ls ./showcase`): data dari `src/data/showcase.ts`.
+4. **Showcase** (`$ ls ./showcase`): 3 projek terbaru dari `src/data/showcase.ts`; sisanya di `/showcase`. Judul kartu maksimal 2 baris (lebihnya dipotong `…`) dan tinggi kartu dalam satu baris sama; berlaku juga di `/showcase`.
 5. **Latest writing** (`$ git log -3 ./blog`): 3 artikel terbaru (non-draft).
 6. **Contact** (`$ ./contact.sh`): ulang CTA, globe wireframe di kolom kanan (mobile: di bawah CTA).
 

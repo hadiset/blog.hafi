@@ -14,6 +14,9 @@ const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.publish_date.getTime() - a.data.publish_date.getTime())
   .slice(0, 3);
 
+// `projects` is newest first; the rest are on /showcase.
+const latestProjects = projects.slice(0, 3);
+
 const section = "reveal mx-auto max-w-5xl px-4 py-12 md:px-6";
 ---
 
@@ -74,13 +77,13 @@ const section = "reveal mx-auto max-w-5xl px-4 py-12 md:px-6";
       <a href="/showcase" class="shrink-0 font-mono text-sm text-ctp-mauve hover:underline">cd showcase →</a>
     </div>
     <p class="mt-2 text-ctp-subtext">Landing pages built from Figma designs, plus scroll-driven motion websites.</p>
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      {projects.map((project) => (
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {latestProjects.map((project) => (
         <a href={`/showcase/${project.slug}`} class="group block">
-          <TerminalWindow title={`~/showcase/${project.slug}`} bodyClass="" class="transition-colors group-hover:border-ctp-mauve">
-            <Image src={project.thumbnail} alt={project.title} class="aspect-[16/10] w-full object-cover object-top" widths={[480, 800]} sizes="(min-width: 768px) 480px, 100vw" />
+          <TerminalWindow title={`./${project.slug}`} bodyClass="" class="h-full transition-colors group-hover:border-ctp-mauve">
+            <Image src={project.thumbnail} alt={project.title} class="aspect-[16/10] w-full object-cover object-top" widths={[480, 800]} sizes="(min-width: 768px) 320px, 100vw" />
             <div class="border-t border-ctp-surface0 p-4">
-              <h3 class="font-mono font-semibold text-ctp-text group-hover:text-ctp-mauve">{project.title}</h3>
+              <h3 class="line-clamp-2 font-mono font-semibold text-ctp-text group-hover:text-ctp-mauve">{project.title}</h3>
               <p class="mt-1 font-mono text-xs text-ctp-pink">{project.tags.map((t) => `#${t.toLowerCase().replaceAll(" ", "-")}`).join(" ")}</p>
             </div>
           </TerminalWindow>
