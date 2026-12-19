@@ -23,3 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 /task/
+
+# Blender autosave/backup files
+*.blend1
+*.blend2
+*.blend@
