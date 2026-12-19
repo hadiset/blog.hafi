@@ -57,7 +57,7 @@ export function registerTools(modelContext) {
     {
       name: "list_showcase",
       title: "List showcase projects",
-      description: "Lists Hadi Setiawan's showcase projects (landing pages built from Figma designs, plus a scroll-driven motion website).",
+      description: "Lists Hadi Setiawan's showcase projects (landing pages built from Figma designs, plus scroll-driven motion websites).",
       inputSchema: { type: "object", properties: {} },
       annotations: { readOnlyHint: true },
       execute: async () => ({ projects: (await loadSiteData()).showcase }),

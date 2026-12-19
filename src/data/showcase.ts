@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import Porto1Thumbnail from "../assets/Prtfl1/Thumbnail.webp";
 import Porto2Thumbnail from "../assets/Prtfl2/Thumbnail.webp";
+import BanyuwangiThumbnail from "../assets/Banyuwangi/Thumbnail.jpg";
 import VisitBrosemThumbnail from "../assets/VisitBrosem/Thumbnail.jpg";
 
 export interface ShowcaseProject {
@@ -12,6 +13,12 @@ export interface ShowcaseProject {
 
 // Newest first.
 export const projects: ShowcaseProject[] = [
+  {
+    slug: "banyuwangi",
+    title: "Banyuwangi — From Fire to Sea",
+    thumbnail: BanyuwangiThumbnail,
+    tags: ["Motion Website", "Travel", "Astro", "Vanilla JS"],
+  },
   {
     slug: "visit-brosem",
     title: "Visit Bromo Semeru — A Cinematic Journey Through Bromo Tengger Semeru",
