@@ -2,8 +2,23 @@
 // Umami page views for every page that uses a site layout. The prebuilt showcase sites carry the
 // same website ID in their own HTML. data-domains keeps localhost visits out of the stats.
 //
+// The tracker loads only once the page is really shown: BaseLayout prerenders pages on hover, and
+// a prerendered page that is never opened must not count as a view.
+//
 // Click events use data-umami-event. On a same-tab <a>, Umami cancels the click and navigates by
 // itself, which breaks `download`, so put the attribute on a wrapper (e.g. <span class="contents">).
 ---
 
-<script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="3a75b439-b00b-4522-ba88-1a343ed64282" data-domains="hadiset.com"></script>
+<script is:inline>
+  (() => {
+    const load = () => {
+      const s = document.createElement("script");
+      s.src = "https://cloud.umami.is/script.js";
+      s.dataset.websiteId = "3a75b439-b00b-4522-ba88-1a343ed64282";
+      s.dataset.domains = "hadiset.com";
+      document.head.append(s);
+    };
+    if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true });
+    else load();
+  })();
+</script>

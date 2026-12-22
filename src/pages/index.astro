@@ -74,12 +74,12 @@ const section = "reveal mx-auto max-w-5xl px-4 py-12 md:px-6";
   <section class={section} aria-labelledby="showcase">
     <div class="flex items-baseline justify-between gap-4">
       <Prompt id="showcase" cmd="ls" args="./showcase" />
-      <a href="/showcase" class="shrink-0 font-mono text-sm text-ctp-mauve hover:underline">cd showcase →</a>
+      <a href="/showcase/" class="shrink-0 font-mono text-sm text-ctp-mauve hover:underline">cd showcase →</a>
     </div>
     <p class="mt-2 text-ctp-subtext">Landing pages built from Figma designs, plus scroll-driven motion websites.</p>
     <div class="mt-6 grid gap-6 md:grid-cols-3">
       {latestProjects.map((project) => (
-        <a href={`/showcase/${project.slug}`} class="group block">
+        <a href={`/showcase/${project.slug}/`} class="group block">
           <TerminalWindow title={`./${project.slug}`} bodyClass="" class="h-full transition-colors group-hover:border-ctp-mauve">
             <Image src={project.thumbnail} alt={project.title} class="aspect-[16/10] w-full object-cover object-top" widths={[480, 800]} sizes="(min-width: 768px) 320px, 100vw" />
             <div class="border-t border-ctp-surface0 p-4">
@@ -96,12 +96,12 @@ const section = "reveal mx-auto max-w-5xl px-4 py-12 md:px-6";
   <section class={section} aria-labelledby="writing">
     <div class="flex items-baseline justify-between gap-4">
       <Prompt id="writing" cmd="git log" args="-3 ./blog" />
-      <a href="/blog" class="shrink-0 font-mono text-sm text-ctp-mauve hover:underline">cd blog →</a>
+      <a href="/blog/" class="shrink-0 font-mono text-sm text-ctp-mauve hover:underline">cd blog →</a>
     </div>
     <ol class="mt-6 divide-y divide-ctp-surface0 rounded-md border border-ctp-surface0 bg-ctp-mantle">
       {latestPosts.map((post) => (
         <li>
-          <a href={`/blog/${post.id}`} class="group flex flex-col gap-1 p-4 transition-colors hover:bg-ctp-surface0/50 md:flex-row md:items-baseline md:gap-4">
+          <a href={`/blog/${post.id}/`} class="group flex flex-col gap-1 p-4 transition-colors hover:bg-ctp-surface0/50 md:flex-row md:items-baseline md:gap-4">
             <time datetime={post.data.publish_date.toISOString()} class="shrink-0 font-mono text-xs text-ctp-peach md:w-36">
               {formatDate(post.data.publish_date)}
             </time>

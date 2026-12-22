@@ -32,7 +32,7 @@ const readTime = calculateReadTimes(content);
 
 <!-- Keep the markup in sync with createPostElement() in src/pages/blog/index.astro. -->
 <article class="group">
-  <a href={`/${slug}`} class="flex h-full flex-col overflow-hidden rounded-md border border-ctp-surface0 bg-ctp-mantle transition-colors hover:border-ctp-mauve">
+  <a href={`/${slug}/`} class="flex h-full flex-col overflow-hidden rounded-md border border-ctp-surface0 bg-ctp-mantle transition-colors hover:border-ctp-mauve">
     {image && (
       <div class="h-48 overflow-hidden border-b border-ctp-surface0">
         <Image

@@ -38,10 +38,10 @@ const readTime = content ? calculateReadTimes(content) : 0;
   <article class="min-w-0">
     <header class="mb-10">
       <p class="font-mono text-sm">
-        <a href="/blog" class="text-ctp-blue hover:underline">~/blog</a>{frontmatter.category && (
+        <a href="/blog/" class="text-ctp-blue hover:underline">~/blog</a>{frontmatter.category && (
           <>
             <span class="text-ctp-overlay">/</span>
-            <a href={`/category/${frontmatter.category}`} class="text-ctp-blue hover:underline">{frontmatter.category.toLowerCase()}</a>
+            <a href={`/category/${frontmatter.category}/`} class="text-ctp-blue hover:underline">{frontmatter.category.toLowerCase()}</a>
           </>
         )}
       </p>

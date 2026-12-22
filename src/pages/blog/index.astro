@@ -82,7 +82,7 @@ const allPostsData = sortedPosts.map(post => ({
       const article = document.createElement('article');
       article.className = 'group';
       article.innerHTML = `
-        <a href="/blog/${escape(post.slug)}" class="flex h-full flex-col overflow-hidden rounded-md border border-ctp-surface0 bg-ctp-mantle transition-colors hover:border-ctp-mauve">
+        <a href="/blog/${escape(post.slug)}/" class="flex h-full flex-col overflow-hidden rounded-md border border-ctp-surface0 bg-ctp-mantle transition-colors hover:border-ctp-mauve">
           ${post.image ? `
             <div class="h-48 overflow-hidden border-b border-ctp-surface0">
               <img src="${escape(post.image)}" alt="${escape(post.title)}" width="400" height="200" loading="lazy" decoding="async"
