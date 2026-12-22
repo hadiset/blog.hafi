@@ -118,3 +118,4 @@ Section Experience timeline & Education sengaja tidak ditampilkan di homepage (a
   - Desktop (`lg`+): sidebar kanan yang menempel saat scroll, bagian yang sedang dibaca disorot mauve.
   - Mobile: blok `$ cat toc` yang bisa dibuka-tutup, di bawah gambar utama.
 - Penulis artikel: gunakan heading `##` untuk bagian utama dan `###` untuk sub-bagian agar TOC rapi; jangan lompat dari `##` ke `####`.
+- Gaya tulisan, kerangka artikel, dan cek sebelum tayang ada di `docs/writing-guide.md`.
