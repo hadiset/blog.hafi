@@ -11,6 +11,9 @@
     background-color: transparent !important;
     /* Beats prose-code:px-1.5, which would indent only the first line of a code block. */
     padding: 0 !important;
+    /* Code blocks are always dark (Shiki theme): plain text takes the block color, not the
+       inline-code peach, which is too dark on them in the light theme. */
+    color: inherit !important;
     border: 0;
     border-radius: 0;
   }
