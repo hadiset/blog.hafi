@@ -9,7 +9,8 @@
 @layer utilities {
   .prose pre code {
     background-color: transparent !important;
-    padding: 0;
+    /* Beats prose-code:px-1.5, which would indent only the first line of a code block. */
+    padding: 0 !important;
     border: 0;
     border-radius: 0;
   }
