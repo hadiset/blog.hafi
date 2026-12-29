@@ -3,6 +3,7 @@ import Porto1Thumbnail from "../assets/Prtfl1/Thumbnail.webp";
 import Porto2Thumbnail from "../assets/Prtfl2/Thumbnail.webp";
 import ArchipelagoThumbnail from "../assets/Archipelago/Thumbnail.jpg";
 import BanyuwangiThumbnail from "../assets/Banyuwangi/Thumbnail.jpg";
+import RunutThumbnail from "../assets/Runut/Thumbnail.jpg";
 import VisitBrosemThumbnail from "../assets/VisitBrosem/Thumbnail.jpg";
 
 export interface ShowcaseProject {
@@ -14,6 +15,12 @@ export interface ShowcaseProject {
 
 // Newest first.
 export const projects: ShowcaseProject[] = [
+  {
+    slug: "runut",
+    title: "Runut — One Label, Traced to the Finished Order",
+    thumbnail: RunutThumbnail,
+    tags: ["Motion Website", "Product Page", "Astro", "Vanilla JS"],
+  },
   {
     slug: "archipelago-of-dreams",
     title: "Archipelago of Dreams — Seven Worlds in the Clouds",
