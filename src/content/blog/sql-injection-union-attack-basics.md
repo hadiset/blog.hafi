@@ -174,6 +174,41 @@ The second column is the one that can carry text.
 
 ---
 
+## Retrieving Data from Another Table
+
+Once you know how many columns there are and which ones hold text, you can read from a different table through the same vulnerable URL. The one condition is that you need to **know the table and column names** you want.
+
+### When You Have Enough Text Columns
+
+If two columns accept text, put one value in each:
+
+```text
+' UNION SELECT username, password, NULL FROM users--
+```
+
+Each row from `users` now comes back in place of a product, with the username and password sitting in the two text columns.
+
+### When You Only Have One Text Column
+
+Sometimes only one column accepts text, and the others are integers or another type. In the products example, only the second column (`name`) is text, so `username` and `password` can't each get their own column.
+
+The trick is to **join the values into one string** and put it in that single column. In PostgreSQL, `||` concatenates text:
+
+```text
+' UNION SELECT NULL, username || '~' || password, NULL FROM users--
+```
+
+Each row returns one value like `administrator~s3cret`. I add a separator such as `~` so I can tell where the username ends and the password begins:
+
+```text
+administrator~s3cret
+wiener~peter
+```
+
+The concatenation operator is another thing that differs between databases: PostgreSQL and Oracle use `||`, while MySQL needs `CONCAT(username, '~', password)`.
+
+---
+
 ## Common Mistakes
 
 ### Differences Between Databases
@@ -228,7 +263,8 @@ This is the order I want to remember:
 2. Use `ORDER BY` to count the columns.
 3. Confirm the count with `UNION SELECT NULL`.
 4. Replace each `NULL` with `'a'` to find a text column.
+5. Read from another table by name, concatenating values when columns are scarce.
 
 What stands out to me is that every step is a small question to the database, and an error is also an answer.
 
-These notes stop at preparing the attack. The next step is using that text column to read data from another table. If you spot something I got wrong, I'd be happy to [hear from you](mailto:work@hadiset.com).
+The next thing I want to learn is how to find the table and column names when they aren't obvious, by reading the database's own metadata. If you spot something I got wrong, I'd be happy to [hear from you](mailto:work@hadiset.com).
