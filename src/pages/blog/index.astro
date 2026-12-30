@@ -5,11 +5,11 @@ import CategoryFilter from '../../components/blog/CategoryFilter.astro';
 import BlogCard from '../../components/blog/BlogCard.astro';
 import LoadMoreButton from '../../components/blog/LoadMoreButton.astro';
 import Prompt from '../../components/terminal/Prompt.astro';
-import { formatDate, calculateReadTimes } from '../../utils/helpers.ts';
+import { formatDate, calculateReadTimes, isPublished } from '../../utils/helpers.ts';
 
 const PAGE_SIZE = 10;
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getCollection('blog', ({ data }) => isPublished(data));
 
 const sortedPosts = allPosts.sort((a, b) =>
   b.data.publish_date.getTime() - a.data.publish_date.getTime()

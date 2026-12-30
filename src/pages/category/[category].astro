@@ -1,13 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { isPublished } from '../../utils/helpers';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogList from '../../components/blog/BlogList.astro';
 import Prompt from '../../components/terminal/Prompt.astro';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('blog', ({ data }) => {
-    return !data.draft;
-  });
+  const allPosts = await getCollection('blog', ({ data }) => isPublished(data));
 
   const categories = [...new Set(allPosts.map(post => post.data.category))];
 

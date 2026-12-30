@@ -8,9 +8,9 @@ import Prompt from "../components/terminal/Prompt.astro";
 import TerminalWindow from "../components/terminal/TerminalWindow.astro";
 import { profile, highlights, achievements, skills } from "../data/profile";
 import { projects } from "../data/showcase";
-import { formatDate } from "../utils/helpers";
+import { formatDate, isPublished } from "../utils/helpers";
 
-const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
+const latestPosts = (await getCollection("blog", ({ data }) => isPublished(data)))
   .sort((a, b) => b.data.publish_date.getTime() - a.data.publish_date.getTime())
   .slice(0, 3);
 

@@ -1,3 +1,13 @@
+// A post is listed only when it is not a draft and its publish date has arrived.
+// The site is statically built, so "now" is the build time: a future-dated post
+// appears on the first build on or after its date (a push or a manual rebuild).
+export function isPublished(
+  data: { draft?: boolean; publish_date: Date },
+  now: Date = new Date(),
+): boolean {
+  return !data.draft && data.publish_date.getTime() <= now.getTime();
+}
+
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', {
     year: 'numeric',
