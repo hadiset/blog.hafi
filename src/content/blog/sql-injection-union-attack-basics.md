@@ -13,7 +13,9 @@ featured: false
 
 I'm learning SQL injection through [PortSwigger's Web Security Academy](https://portswigger.net/web-security/sql-injection), and these are my notes from this morning. I'm writing them down so I can come back to the steps later without starting over.
 
-They cover how to check whether a parameter is vulnerable, what a simple injection can do, and how to prepare a UNION attack. Only try this on practice labs or on systems you have permission to test.
+They cover how to check whether a parameter is vulnerable, what a simple injection can do, and how to prepare a UNION attack.
+
+> **A note before you read on.** This is a learning write-up, and I ran every example in PortSwigger's own lab environment. SQL injection against a site you don't own is illegal, even "just to look". Only practise on labs built for it, such as the Web Security Academy, or on a system you have written permission to test.
 
 ---
 
