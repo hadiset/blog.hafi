@@ -7,6 +7,15 @@
 @plugin "@tailwindcss/typography";
 
 @layer utilities {
+  /* On narrow screens, let a wide table scroll inside its own box instead of
+     pushing the whole page sideways. Desktop keeps the full-width table. */
+  @media (max-width: 640px) {
+    .prose table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
   .prose pre code {
     background-color: transparent !important;
     /* Beats prose-code:px-1.5, which would indent only the first line of a code block. */
